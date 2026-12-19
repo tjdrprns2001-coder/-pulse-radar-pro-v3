@@ -1,0 +1,21 @@
+[Unit]
+Description=PulseRadar public market data collection
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/.local/share/pulse-surge
+ExecStart=/home/ubuntu/.local/share/pulse-surge/venv/bin/python -I ops/worker.py
+TimeoutStartSec=25min
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/.local/share/pulse-surge
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes

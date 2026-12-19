@@ -97,14 +97,14 @@ history의 ema92_seed_decay는 초기값 영향 계수이며 실제 EMA 오차 �
 ## GitHub Actions
 
 Integrated Surge Scanner 워크플로:
-1. PR/코드 push에서 네트워크 없는 문법 검사, 19개 통합 테스트, 빈 DB report 검사.
-2. 수동 실행의 live=true 또는 main 병합 후 15분 스케줄에서 1회 수집/보고.
+1. PR/코드 push에서 네트워크 없는 문법 검사, Python 통합 테스트, 빈 DB report 검사.
+2. 수동 실행의 live=true에서 1회 수집/보고. 15분 자동 수집은 [Ubuntu 운영 절차](ops/README.md)를 따른다.
 3. 같은 브랜치의 최근 surge-validation-state artifact에서 SQLite 복원.
 4. 성공한 수집 후 갱신한 SQLite와 보고서를 새 artifact로 저장.
 5. 수집이 실패하면 갱신 artifact를 올리지 않아 이전 성공 상태를 보존.
 
 artifact 보관은 90일입니다. 90일 넘는 중단/삭제 후에는 기존 상태가 자동 복원되지 않습니다.
-GitHub Actions 스케줄은 정확한 15분 실행을 보장하지 않습니다.
+수동 실행의 artifact와 Ubuntu의 로컬 DB는 독립적입니다.
 Binance의 DNS/지역 제한/418/429로 라이브 조회가 실패할 수 있습니다.
 이 경우 CI 계산 테스트 통과와 라이브 데이터 수집 성공을 따로 확인하세요.
 워크플로 수동 실행 UI는 워크플로가 default branch에 병합된 뒤 사용할 수 있습니다.
@@ -122,5 +122,5 @@ OI1H, 4H EMA폭, 15m FLOW와 5m 확인을 후보 카드에 표시합니다.
 기존 Astra 선별을 거친 종목에 대한 추가 판정이므로 웹 화면이 전체 유니버스를
 전수 심사했다는 의미는 아닙니다. 전수 수집은 위 Python worker를 사용합니다.
 웹 기존 provider의 조회 이력 범위 때문에 오래된 Echo를 놓칠 수 있으며
-19개 Python 테스트와 네이티브 엔진/기존 Astra 연결 검사를 함께 실행합니다.
+Python 테스트와 네이티브 엔진/기존 Astra 연결 검사를 함께 실행합니다.
 새 통합 판정의 rankingEffect는 0이며 기존 순위와 예측 성공확률을 혼동하지 않습니다.

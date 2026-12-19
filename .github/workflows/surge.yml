@@ -40,8 +40,6 @@ on:
         description: 'Run one live Binance collection after tests'
         type: boolean
         default: false
-  schedule:
-    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
@@ -84,7 +82,7 @@ jobs:
 
   collect:
     needs: test
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live)
+    if: github.event_name == 'workflow_dispatch' && inputs.live
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
