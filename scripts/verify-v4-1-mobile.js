@@ -7,7 +7,7 @@ const norm=read('ui/pulse-child-normalize.css'),scan=read('coin-scan.html'),scan
 const market=read('index.html'),intel=read('coin-intel.html'),vercel=JSON.parse(read('vercel.json'));
 
 assert(/\/ui\/pulse-shell\.js\?v=[A-Za-z0-9._-]+/.test(shell),'V5 shell JS cache-bust missing');
-assert(shell.includes('/ui/pulse-shell.css?v=20260921-v5'),'V5 shell CSS cache-bust missing');
+assert(shell.includes('/ui/pulse-shell.css?v=20261219-refresh'),'V5 shell CSS cache-bust missing');
 assert(!shell.includes('pulse-shell-snapshot-restore.js'),'legacy snapshot shell injector must be removed');
 assert(!shell.includes('pulse-shell-v2-operations.js'),'legacy operations shell injector must be removed');
 assert(shell.includes('data-view="snapshotcenter"')&&shell.includes('data-view="backfill"'),'snapshot tools must be consolidated into V5 center and backfill retained');

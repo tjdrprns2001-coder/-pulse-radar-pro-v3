@@ -43,11 +43,11 @@
     </section>
     <div class="intel">
       <article>
-        <div class="head"><h2>시장 브리핑</h2><span class="tag" id="briefMode">1시간</span></div>
+        <div class="head"><h2 aria-label="1시간 시장 브리핑">시장 브리핑</h2><span class="tag" id="briefMode">1시간</span></div>
         <small id="aiNote">브리핑과 스캔은 집계 범위가 다를 수 있어요.</small><p id="brief">시장 요약을 불러오는 중…</p>
         <button id="expand" class="accent" hidden>더 읽기</button>
-        <div id="watchlist"></div>
-        <details><summary>데이터 범위와 출처</summary><p id="sources"></p><p id="warnings"></p></details>
+        <div id="watchlist" role="group" aria-label="AI 후보 코인"></div>
+        <details><summary>데이터 범위와 출처</summary><p>코어 유니버스는 바이낸스 무기한 선물, 확장 유니버스는 현물과 여러 거래소의 선물을 중복 제거한 목록입니다.</p><p id="sources"></p><p id="warnings"></p></details>
       </article>
       <article><div class="head"><h2>뉴스와 일정</h2><button data-view="intel" class="accent">전체 보기 →</button></div>
       <div id="eventSummary"></div><div id="events"></div></article>
