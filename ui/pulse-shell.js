@@ -55,8 +55,21 @@
   function activePreset(){return presets?.getPreset($('preset')?.value||'clean')||{id:'clean'}}
   function srcFor(key){const o=V[key]||V.home,s=symbol(),p=activePreset().id,u=new URL(o.path,location.origin);u.searchParams.set('symbol',s);u.searchParams.set('preset',p);u.searchParams.set('shell','1');u.searchParams.set('build','20261002-shapes1');if(o.mode)u.searchParams.set('mode',o.mode);if(key==='snapshotcenter'){const sq=new URLSearchParams(location.search);for(const k of ['mode','tf','eventId','stageTransition','v2Type','scanUpdatedAt']){const v=sq.get(k);if(v)u.searchParams.set(k,v)}}return u.pathname+u.search}
   function emit(name,detail){window.dispatchEvent(new CustomEvent(name,{detail}))}
-  function openMenu(){side.scrollTop=0;side.classList.add('open');shade.classList.add('open')}
-  function closeMenu(){side.classList.remove('open');shade.classList.remove('open')}
+  const mobile=matchMedia('(max-width:900px)');
+  function syncMenu(){
+    const open=mobile.matches&&side.classList.contains('open');
+    side.inert=mobile.matches&&!open;
+    document.querySelector('.main').inert=open;
+    document.querySelector('.mobileNav').inert=open;
+    for(const id of ['more','menuBtn'])$(id).setAttribute('aria-expanded',String(open));
+  }
+  let opener;
+  mobile.addEventListener('change',closeMenu);
+  syncMenu();
+  function openMenu(){
+    if(!side.querySelector('details[open]'))side.querySelector('.advancedGroup').open=true;
+    side.scrollTop=0;side.classList.add('open');shade.classList.add('open');opener=document.activeElement;syncMenu();$('closeMenu').focus()}
+  function closeMenu(){side.classList.remove('open');shade.classList.remove('open');syncMenu();opener?.focus();opener=null}
   function setTopState(state){const el=$('dataState');if(!el||!dataState)return;const m=dataState.formatDataState(state);el.dataset.pulseDataState=m.id;el.dataset.severity=m.severity;el.textContent=m.label}
 
   function ensureChildStyle(d){
@@ -84,20 +97,32 @@
   function markActive(key){
     document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===key));
     const root=ROOT[key]||'home';
+    $('scanNav').hidden=root!=='scan';
+    if(root==='scan')$('scanMode').value=key;
+    frame.title=V[key].title;
+    $('go').title=$('go').ariaLabel=key==='home'?'종목 차트 열기':'종목 적용';
+    document.querySelectorAll('[data-root]').forEach(b=>{
+      const active=b.dataset.root===root||(b.id==='more'&&['dante','info'].includes(root));
+      b.classList.toggle('selected',active);
+      if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.mBtn[data-root]').forEach(b=>b.classList.toggle('active',b.dataset.root===root));
   }
   function setView(key,push=true){
-    if(!V[key])key='home';current=key;const o=V[key];
+    if(!Object.hasOwn(V,key))key='home';current=key;const o=V[key];
     $('pageTitle').textContent=o.title;$('pageDesc').textContent=o.desc;markActive(key);updateUniverseChip(key);
     loading.classList.remove('hide');frame.src=srcFor(key);
     if(push){const u=new URL(location.href);u.searchParams.set('view',key);u.searchParams.set('symbol',symbol());u.searchParams.set('preset',activePreset().id);history.replaceState(null,'',u)}
     closeMenu();emit('pulse:viewchange',{view:key});
   }
-  function applySymbol(){const s=symbol();$('symbol').value=s;setView(current,true);emit('pulse:symbolchange',{symbol:s})}
+  function applySymbol(){const s=symbol();$('symbol').value=s;setView(current==='home'?'analysis':current,true);emit('pulse:symbolchange',{symbol:s})}
   function applyPreset(){const p=presets.savePreset($('preset').value);$('preset').value=p.id;const u=new URL(location.href);u.searchParams.set('preset',p.id);history.replaceState(null,'',u);if(['analysis','autochart','snapshotcenter','mtfsnapshot','liquiditysnapshot','chartsnapshot','longtrend','multi','report','ict','dante','bookai'].includes(current))setView(current,false);else applyPresetToChild();emit('pulse:presetchange',{preset:p.id})}
   function syncChildSymbol(raw){const s=cleanSymbol(raw),prev=symbol();$('symbol').value=s;const u=new URL(location.href);u.searchParams.set('symbol',s);if(u.href!==location.href)history.replaceState(null,'',u);if(s!==prev)emit('pulse:symbolchange',{symbol:s,source:'child'});return s}
 
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,true)));
+  $('scanMode').onchange=e=>setView(e.target.value);
+  $('more').onclick=openMenu;
+  $('closeMenu').onclick=closeMenu;
   $('menuBtn').onclick=openMenu;shade.onclick=closeMenu;$('go').onclick=applySymbol;$('symbol').addEventListener('keydown',e=>{if(e.key==='Enter')applySymbol()});$('preset').addEventListener('change',applyPreset);
   $('openTab').onclick=()=>window.open(srcFor(current),'_blank');
   frame.addEventListener('load',()=>{loading.classList.add('hide');injectShellMode()});
