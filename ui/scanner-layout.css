@@ -1,0 +1,53 @@
+:root{--bg:#0b0e14;--panel:#151a24;--panel2:#111720;--line:#282f3c;--muted:#aab6c8;--green:#59e3bc;--red:#ff8292}
+html,body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.scanApp{padding:24px 3vw;max-width:1320px;margin:auto}
+html[data-shell="1"] body .scanTop,.scanTop{display:flex;align-items:center;justify-content:space-between;flex-direction:row;gap:8px}
+html[data-shell="1"] body .scanTop>div:first-child{display:block}
+.scanTop h1{letter-spacing:-.04em;font-size:24px}
+.scanApp button,.scanApp select,.scanApp input,.scanApp .scanBtn{font:inherit;font-size:14px;min-height:42px}
+.scanTop p,.status,.breadth,.fold p,.foot{font-size:13px;color:var(--muted);line-height:1.65}
+#refreshBtn{background:var(--green);color:#06271f;font-weight:700;border:none;padding:12px 17px;max-width:55%;white-space:normal}
+#refreshBtn:disabled{background:#173630;color:#84e4c9;cursor:progress}
+#status{padding:10px 0;overflow-wrap:anywhere}
+.fold{border-bottom:1px solid var(--line)}
+.fold summary,.categories summary{color:#bfccde;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:550;font-size:14px;min-height:46px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:20px;color:var(--muted)}
+details[open]>summary:after{content:'−'}
+.fold p{margin:10px 0 16px}
+.topActions{padding:5px 0 14px}
+.topActions .scanBtn,.autoRefreshControl{display:flex;align-items:center;justify-content:center;text-align:center}
+.health span,.scanPipeline>div>small,.finderTags span,.finderClassStats span{font-size:12px;color:var(--muted)}
+.health b,.scanPipeline>div>b{font-size:14px}
+.scanApp .finder{background:var(--panel);border:none;padding:20px;margin:20px 0;border-radius:17px}
+.finderHead{flex-direction:row;align-items:center}
+.finderHead h2,.allResultsIntro b{font-size:20px;margin:0}
+.finderHead .scanBtn{width:auto;font-size:13px;font-weight:650}
+.finderControls{margin:14px 0;display:flex;gap:16px}
+.finderControls label{font-size:13px;color:#c1ccdc}
+.finderControls select{background:#202837;border:none;color:var(--txt)}
+.finderStatus,.finderReason,.allResultsIntro span,.allResultsIntro small,.finderEmpty{font-size:13px;color:#aebed1;line-height:1.55}
+.finderStatus{display:block;overflow-wrap:anywhere}
+.finderEmpty{background:#0f141d;border:none;border-radius:10px;padding:24px 10px}
+.finderItem{background:#0f141d;padding:14px;border:1px solid var(--line)}
+.finderSymbol{font-size:16px}.finderScore{font-size:14px}
+.allResultsIntro{padding:8px 0;border:none;background:none}
+.allResultsIntro small{color:#e6c486}
+.tabs{display:flex;max-width:100%;overflow-x:auto;flex-wrap:nowrap;gap:8px}
+.tabs button{flex:none}
+.tabs button.active{color:var(--green);background:#15302d;border-color:var(--green)}
+@media(max-width:740px){
+ html[data-shell="1"] body .scanApp,body .scanApp{padding:16px!important}
+ html[data-shell="1"] body .scanTop,.scanTop{align-items:flex-start;flex-direction:column}
+ .scanTop h1{font-size:21px!important}
+ .scanTop p{display:none}
+ #refreshBtn{width:100%;max-width:none}
+ .scanApp .finder{margin:14px 0 18px;padding:13px}
+ .finderControls{display:grid;grid-template-columns:1fr 84px;gap:10px}
+ .finderControls label{display:flex;align-items:stretch;flex-direction:column}
+ .finderControls label:first-child{grid-column:1/-1}
+ .finderControls select,.scanApp input{width:100%;font-size:16px}
+ .finderHead h2,.allResultsIntro b{font-size:18px}
+ .finderResults{grid-template-columns:1fr}
+ .finderResultsWrap{max-height:none;overflow:visible}
+}

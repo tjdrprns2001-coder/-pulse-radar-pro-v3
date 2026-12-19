@@ -14,7 +14,7 @@ const vercel=JSON.parse(read('vercel.json'));
 
 assert(shell.includes('PulseRadar Pro v5'),'V5 branding missing');
 assert.equal((shell.match(/class="mBtn/g)||[]).length,5,'V5 mobile nav must have exactly five roots');
-for(const root of ['home','scan','analysis','dante','ai'])assert(shell.includes('data-root="'+root+'"'),'missing mobile root '+root);
+for(const root of ['home','scan','analysis','ai','more'])assert(shell.includes('data-root="'+root+'"'),'missing mobile root '+root);
 assert(shell.includes('주식단테 실전 랩')&&shell.includes('스냅샷 센터'),'V5 primary tools missing');
 assert(shell.includes('ICT 전문 트레이너'),'ICT trainer navigation missing');
 assert(shellJs.includes("ict:{title:'ICT 전문 트레이너'")&&shellJs.includes("path:'/ict-trainer.html'"),'ICT trainer route missing');
@@ -31,10 +31,12 @@ assert(shellJs.includes("longtrend:{title:'장기추세선'")&&shellJs.includes(
 assert(/searchParams\.set\('build','[A-Za-z0-9._-]+'\)/.test(shellJs),'V5 child cache-bust missing');
 for(const page of ['dante-lab.html','mtf-snapshot-pro.html','unified-chart.html']){const src=read(page),sp=src.indexOf('/ui/chart/session-profile.js'),liq=src.indexOf('/ui/chart/liquidity-engine.js');assert(sp>=0&&liq>sp,'session profile must load before liquidity engine: '+page);}
 
-assert(home.includes('REFRESH=3600000'),'home must refresh hourly');
-for(const p of ['/api/market?','/api/coin-scan?','/api/pulse-ai?'])assert(home.includes(p),'market desk feed missing '+p);
+const desk=read('ui/market-desk.js');
+assert(home.includes('/ui/market-desk.js?v=') && desk.includes('const HOUR = 3600000') && desk.includes('schedule(HOUR-age)'),'home must refresh hourly');
+assert(shell.includes('data-view="dante"') && home.includes('data-view="dante"'),'Dante must remain reachable from the menu and home');
+for(const p of ['/api/market?','/api/coin-scan?','/api/pulse-ai?'])assert(desk.includes(p),'market desk feed missing '+p);
 assert(home.includes('AI 후보 코인')&&home.includes('1시간 시장 브리핑'),'market desk summary/candidates missing');
-assert(home.includes('ai.aiGenerated')&&home.includes('규칙 기반'),'AI/rules provenance distinction missing');
+assert(desk.includes('ai.aiGenerated')&&desk.includes('규칙 기반'),'AI/rules provenance distinction missing');
 
 assert(longTrend.includes('평균치 최종 추세선')&&longTrend.includes('표시용 합성')&&longTrend.includes('실제 가격·캔들 평균이 아닙니다.'),'long trend composite disclosure missing');
 assert(longTrend.includes('id="tfGrid"')&&longTrendJs.includes('function tfCard(tf)'),'TF cards must reuse one component factory');

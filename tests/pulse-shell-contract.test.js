@@ -20,7 +20,11 @@ test('canonical shell loads shared foundation assets',()=>{
 });
 test('mobile core labels appear once each',()=>{
   const mobile = unified.match(/<nav class="mobileNav"[\s\S]*?<\/nav>/)?.[0] || '';
-  for(const label of ['홈','스캔','분석','단테','AI']) assert.equal((mobile.match(new RegExp('>'+label+'<','g'))||[]).length,1,label);
+  for(const label of ['홈','스캐너','차트','AI','더보기']) assert.equal((mobile.match(new RegExp('>'+label+'<','g'))||[]).length,1,label);
+  assert.equal((mobile.match(/class="mBtn"/g)||[]).length,5);
+  assert.match(mobile,/id="more"[^>]+aria-controls="side"/);
+  assert.match(unified,/<aside[^>]*id="side"[\s\S]*?data-view="dante"[\s\S]*?<\/aside>/);
+  assert.match(unified,/<select id="scanMode"[\s\S]*?value="astra"/);
 });
 test('shell propagates preset and symbol to child routes',()=>{
   assert.match(shellJs,/searchParams\.set\('symbol',s\)/);

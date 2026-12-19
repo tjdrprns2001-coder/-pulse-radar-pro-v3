@@ -20,7 +20,8 @@ assert.equal((shell.match(/class="mBtn/g)||[]).length,5,'mobile nav must have ex
 for(const v of ['home','autoscan','analysis','dante','pulseai'])assert(shell.includes('data-view="'+v+'"'),'missing primary mobile view '+v);
 assert(home.includes('코어 유니버스')&&home.includes('확장 유니버스')&&home.includes('1시간 시장 브리핑'),'V5 market desk coverage missing');
 assert(shellJs.includes("coreFuturesCount")&&shellJs.includes("DEX 별도"),'global universe scope chip logic missing');
-assert(shellCss.includes('grid-template-rows:auto auto'),'mobile topbar must use two-row layout');
+assert(shellCss.includes('.symbolBox{flex:1;min-width:0}') && shellCss.includes('.symbolBox input{width:100%;min-width:0}'),'mobile topbar must have a flexible symbol field');
+assert(shell.includes('id="scanNav"') && shell.includes('id="scanMode"'),'scanner switcher must be available in the second row');
 assert(scan.includes("mode=summary&limit=500"),'auto scanner must request the full core universe');
 assert(scanService.includes("universeMeta:{key:'binance-usdt-dual-market'"),'core scan dual-market universe metadata missing');
 assert(scanService.includes("label:'통합 유니버스 · Binance USDT 현물 + 무기한 선물'"),'dual-market universe label missing');
