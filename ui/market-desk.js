@@ -32,7 +32,7 @@
   function showList(){
     const {scan, groups, bySymbol,old}=current;
     for(const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed',String(b.dataset.filter===(filter||'surge')));
-    const rows=(groups[filter||'surge']||[]).slice(0,5);
+    const rows=groups[filter||'surge'].slice(0,5);
     const box=$('candidates');
     box.replaceChildren();
     if(scan&&old){
@@ -55,12 +55,15 @@
       button.onclick=()=>nav('report',row.symbol);
       box.append(button);
     });
-    $('basis').textContent=filter==='leaders'?'24시간 등락률 기준 · 선물 시장 상위 종목':
-      (filter==='watch'?'잠복 축적·메타 선행·이상징후':'급등 직전 분류')+' · 신뢰도와 후보 점수 순';
+    $('basis').textContent=!scan?'':filter==='leaders'?'시장 전체 · 24시간 등락률 기준':
+      '요약 '+number(bySymbol.size)+'종목 기준 · 신뢰도와 후보 점수 순';
   }
   function render(data){
     const {scan,market,ai}=data;
     const breadth=scan?.marketBreadth || {};
+    const scope=scan?.marketSource==='futures-only'?'무기한 선물':
+      scan?.universeMeta?.spotCount>0&&scan.universeMeta.futuresCount>0?'현물·선물':'USDT 시장';
+    $('coverage').textContent=scope+' · 24시간 · '+number(scan?.scanCount)+'종목';
     const {up,down,flat,median}=breadth;
     const total=Number(up)+Number(down)+Number(flat??0);
     const known=[up,down,median].every(valid)&&total>0;
@@ -91,12 +94,13 @@
       .sort((x,y)=>(Number(y.tradeSignal?.confidence)||0)-(Number(x.tradeSignal?.confidence)||0)||(Number(y.candidateScore)||0)-(Number(x.candidateScore)||0));
     const groups={
       surge:sorted.filter(x=>x.scanClass?.key==='PRE-SURGE'),
-      watch:sorted.filter(x=>['ACCUMULATION-PRE','META-PRE','ANOMALY'].includes(x.scanClass?.key)),
+      watch:sorted.filter(x=>['ACCUMULATION-PRE','META-PRE','ANOMALY'].includes(x.scanClass?.key)||
+        (x.scanClass?.key==='SECTOR-ROTATION'&&x.tradeSignal?.level==='관찰')),
       leaders:old?[]:(breadth.leaders||[]).filter(x=>x.symbol&&x.change>0)
     };
     current={scan,groups,bySymbol,old};
     $('surgeCount').textContent=old?'—':groups.surge.length;
-    if(!filter&&scan&&!old) filter=groups.surge.length?'surge':'watch';
+    if(!filter&&scan&&!old) filter=groups.surge.length?'surge':groups.watch.length?'watch':'surge';
     showList();
     
     $('brief').textContent=ai?.summary||'현재 브리핑을 불러올 수 없어요.';
@@ -110,7 +114,7 @@
       button.onclick=()=>nav('report',w.symbol);
       $('watchlist').append(button);
     }
-    $('sources').textContent='Binance USDT 무기한 '+number(scan?.scanCount)+'종목 · 중앙값 '+pct(median)+' · 확장 시장 '+number(market?.total)+'종목. 홈은 1시간마다 갱신됩니다. AI 브리핑의 집계 시점과 대상은 스캔과 다를 수 있습니다.';
+    $('sources').textContent='Binance '+scope+' '+number(scan?.scanCount)+'종목 · 중앙값 '+pct(median)+' · 확장 시장 '+number(market?.total)+'종목. 홈은 1시간마다 갱신됩니다. AI 브리핑의 집계 시점과 대상은 스캔과 다를 수 있습니다.';
     $('warnings').textContent=(ai?.dataWarnings||[]).join(' ');
     $('eventSummary').textContent=ai?.eventSummary||'확인된 이벤트 요약이 없어요.';
     $('events').replaceChildren();

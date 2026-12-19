@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/ui/pulse-child-normalize.css?v=20260921-v5"><title>PulseRadar Pro · 자동 전체스캔</title><link rel="stylesheet" href="/ui/coin-scan.css?v=20260927-sampling32"><link rel="stylesheet" href="/ui/pulse-theme.css?v=20261001-dark-restore"><link rel="stylesheet" href="/ui/scanner-layout.css?v=20261219-refresh"></head><body><main class="scanApp">
 <header class="scanTop">
-  <div><h1>자동 전체스캔</h1><p>바이낸스 USDT 무기한 선물</p></div>
+  <div><h1>자동 전체스캔</h1><p>바이낸스 USDT 시장</p></div>
   <button id="refreshBtn" class="scanBtn">전체 재스캔</button>
 </header>
 <div id="status" class="status">대기 중…</div><div id="sourceWarning" class="sourceWarning" hidden></div>
@@ -9,7 +9,7 @@
   <section class="health" id="health"><div><span>마지막 스캔</span><b id="updatedAt">-</b></div><div><span>코어 유니버스</span><b id="scanCount">0</b></div><div><span>정밀</span><b id="deepCount">0</b></div><div><span>정상</span><b id="liveCount">0</b></div><div><span>지연</span><b id="delayedCount">0</b></div><div><span>보류</span><b id="blockedCount">0</b></div><div><span>진행 시간</span><b id="scanElapsed">-</b></div></section><section class="scanPipeline" aria-label="자동검색 파이프라인"><div id="stageSummary"><span>1</span><b>전체 1차</b><small>유니버스·24H</small></div><div id="stagePrescan"><span>2</span><b>프리스캔</b><small>1H·4H 최대 96</small></div><div id="stageDeep"><span>3</span><b>8TF 병렬</b><small>Render 코인별 2병렬 · 타 환경 4개×3 워커</small></div><div id="stageValidate"><span>4</span><b>상위 검증</b><small>체결·리스크 우선</small></div></section>
   <div id="marketBreadth" class="breadth">시장 breadth 계산 중…</div>
 
-  <p>전체 선물 유니버스 → 1H·4H 프리스캔 → 최대 40개를 Render에서 코인 1개 단위로 최대 2개씩 처리하며, 느린 요청은 시간제한을 적용하고 실패 종목을 별도 표시합니다. 모든 후보는 구조·OI·taker·RVOL·ICT·책 Registry를 분석하고, 느린 체결/이벤트 리스크 검증은 상위 후보부터 우선 적용합니다.</p>
+  <p>전체 시장 → 1H·4H 프리스캔 → 최대 40개를 Render에서 코인 1개 단위로 최대 2개씩 처리하며, 느린 요청은 시간제한을 적용하고 실패 종목을 별도 표시합니다. 모든 후보는 구조·OI·taker·RVOL·ICT·책 Registry를 분석하고, 느린 체결/이벤트 리스크 검증은 상위 후보부터 우선 적용합니다.</p>
 </details>
 <details class="fold">
   <summary>정밀검사 · 자동 갱신 · 내보내기</summary>

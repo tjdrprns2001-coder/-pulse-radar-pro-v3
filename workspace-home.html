@@ -12,7 +12,7 @@
 <main class="home">
   <section class="market" aria-labelledby="marketState">
     <div class="head">
-      <div><span class="eyebrow">선물 시장 · 24시간</span><h1 id="marketState">시장 확인 중</h1></div>
+      <div><span class="eyebrow" id="coverage">시장 흐름 · 24시간</span><h1 id="marketState">시장 확인 중</h1></div>
       <button id="refresh" aria-label="시장 데이터 새로고침"><span id="updated">불러오는 중</span>
       <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
     </div>
@@ -47,7 +47,7 @@
         <small id="aiNote">브리핑과 스캔은 집계 범위가 다를 수 있어요.</small><p id="brief">시장 요약을 불러오는 중…</p>
         <button id="expand" class="accent" hidden>더 읽기</button>
         <div id="watchlist" role="group" aria-label="AI 후보 코인"></div>
-        <details><summary>데이터 범위와 출처</summary><p>코어 유니버스는 바이낸스 무기한 선물, 확장 유니버스는 현물과 여러 거래소의 선물을 중복 제거한 목록입니다.</p><p id="sources"></p><p id="warnings"></p></details>
+        <details><summary>데이터 범위와 출처</summary><p>코어 유니버스는 바이낸스에서 스캔한 종목이고, 확장 유니버스는 여러 거래소의 중복을 제거한 목록입니다.</p><p id="sources"></p><p id="warnings"></p></details>
       </article>
       <article><div class="head"><h2>뉴스와 일정</h2><button data-view="intel" class="accent">전체 보기 →</button></div>
       <div id="eventSummary"></div><div id="events"></div></article>

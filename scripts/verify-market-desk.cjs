@@ -26,9 +26,10 @@ const origin='http://pulse.test';
     if(u.pathname!=='/api/coin-scan')return r.fulfill({json:{ok:true,results:[]}});
     const items=Array.from({length:8},(_,i)=>({
      symbol:'TEST'+i+'USDT',lastPrice:i||null,priceChange24h:null,candidateScore:8-i,
-     scanClass:{key:mode==='watch'?'ANOMALY':'PRE-SURGE',label:'테스트'},dataState:'live'
+     scanClass:{key:mode==='watch'?'ANOMALY':mode==='rotation'?'SECTOR-ROTATION':'PRE-SURGE',label:'테스트'},
+     tradeSignal:{level:'관찰'},dataState:'live'
     }));
-    return r.fulfill({json:{items,updatedAt:Date.now()-(mode==='old'?4000000:0),
+    return r.fulfill({json:{items,scanCount:13,universeMeta:{spotCount:6,futuresCount:7},updatedAt:Date.now()-(mode==='old'?4000000:0),
       marketBreadth:{up:2,down:3,flat:0,median:-1,leaders:[{symbol:'TEST1USDT',change:2}]}}});
    });
    await page.goto(origin+'/pulse-unified.html');
@@ -42,12 +43,14 @@ const origin='http://pulse.test';
    assert.equal(await f.locator('.candidate').count(),1);
    await f.locator('[data-filter="watch"]').click();
    assert.equal(await f.locator('.candidate').count(),0);
-   for(const value of ['watch','old','offline']){
+   assert.match(await f.locator('#coverage').innerText(),/현물·선물.*13종목/);
+   assert.match(await f.locator('#basis').innerText(),/요약 8종목/);
+   for(const value of ['watch','rotation','old','offline']){
     mode=value;
     await f.locator('#refresh').click();
     await f.locator('#refresh:enabled').waitFor();
-    assert.equal(await f.locator('.candidate').count(),value==='watch'?5:0);
-    if(value!=='watch')assert(await f.locator('#warning').isVisible());
+    assert.equal(await f.locator('.candidate').count(),['watch','rotation'].includes(value)?5:0);
+    if(['old','offline'].includes(value))assert(await f.locator('#warning').isVisible());
    }
    await page.locator(width<900?'.mBtn[data-root="scan"]':'.primary[data-root="scan"]').click();
    await f.locator('#refreshBtn').waitFor();
